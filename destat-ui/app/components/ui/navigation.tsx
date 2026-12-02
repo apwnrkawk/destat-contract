@@ -7,8 +7,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "./navigation-menu";
-import { Button } from "./button";
-import { rabbykit } from "~/root";
+import WalletButton from "../wallet-button";
 
 //--navigation
 //  --dashboard
@@ -42,17 +41,17 @@ export default function Navigation() {
           <NavigationMenuTrigger>Survey</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
-  <li className="row-span-2">
+  <li className="row-span-2 h-[150px]">
     <NavigationMenuLink asChild>
       <a
         className="flex h-full w-full select-none flex-col justify-center rounded-md bg-gradient-to-b from-muted/50 to-muted no-underline outline-none focus:shadow-md"
         href="/"
       >
         <div className="text-lg font-medium">
-          shadcn/ui
+          Survey
         </div>
         <p className="text-sm leading-tight text-muted-foreground">
-          Beautifully designed components built with Tailwind CSS.
+          Easily collect reliable and trustworthy survey results from your participants
         </p>
       </a>
     </NavigationMenuLink>
@@ -62,7 +61,7 @@ export default function Navigation() {
         <Link to="/survey/all">
           <div className="flex flex-col gap-1 text-sm">
             <div className="leading-none font-medium">All surveys</div>
-            <div className="line-clamp-2 text-muted-foreground">List all surveys</div>
+            <div className="line-clamp-2 text-muted-foreground">Explore all existing ones and join the survey to get the reward.</div>
           </div>
         </Link>
       </NavigationMenuLink>
@@ -72,7 +71,7 @@ export default function Navigation() {
         <Link to="/survey/create">
           <div className="flex flex-col gap-1 text-sm">
             <div className="leading-none font-medium">Create survey</div>
-            <div className="line-clamp-2 text-muted-foreground">Create survey</div>
+            <div className="line-clamp-2 text-muted-foreground">Distribute rewards as you wish to obtain reliable results.</div>
           </div>
         </Link>
       </NavigationMenuLink>
@@ -84,27 +83,27 @@ export default function Navigation() {
           <NavigationMenuTrigger>Archive</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
-  <li className="row-span-2">
+  <li className="row-span-2 h-[150px]">
     <NavigationMenuLink asChild>
       <a
         className="flex h-full w-full select-none flex-col justify-center rounded-md bg-gradient-to-b from-muted/50 to-muted no-underline outline-none focus:shadow-md"
         href="/"
       >
         <div className="text-lg font-medium">
-          shadcn/ui
+          Archive
         </div>
         <p className="text-sm leading-tight text-muted-foreground">
-          Beautifully designed components built with Tailwind CSS.
+          Access finished or past surveys for reference.
         </p>
       </a>
     </NavigationMenuLink>
       </li>
     <li>
       <NavigationMenuLink asChild>
-        <Link to="/survey/finished">
+        <Link to="/archive/finish">
           <div className="flex flex-col gap-1 text-sm">
             <div className="leading-none font-medium">Finished surveys</div>
-            <div className="line-clamp-2 text-muted-foreground">Finished surveys</div>
+            <div className="line-clamp-2 text-muted-foreground">Browse the top trending surveys from previous periods.</div>
           </div>
         </Link>
       </NavigationMenuLink>
@@ -116,36 +115,36 @@ export default function Navigation() {
           <NavigationMenuTrigger>Profile</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
-  <li className="row-span-2">
+  <li className="row-span-2 h-[150px]">
     <NavigationMenuLink asChild>
       <a
         className="flex h-full w-full select-none flex-col justify-center rounded-md bg-gradient-to-b from-muted/50 to-muted no-underline outline-none focus:shadow-md"
         href="/"
       >
         <div className="text-lg font-medium">
-          shadcn/ui
+          Profile
         </div>
         <p className="text-sm leading-tight text-muted-foreground">
-          Beautifully designed components built with Tailwind CSS.
+          Manage your surveys, track responses, and update your information.
         </p>
       </a>
     </NavigationMenuLink>
       </li>
     <li>
       <NavigationMenuLink asChild>
-        <Link to="/survey/my">
+        <Link to="/profile/survey">
           <div className="flex flex-col gap-1 text-sm">
             <div className="leading-none font-medium">My surveys</div>
-            <div className="line-clamp-2 text-muted-foreground">My surveys</div>
+            <div className="line-clamp-2 text-muted-foreground">Browse the surveys you have published.</div>
           </div>
         </Link>
       </NavigationMenuLink></li>
     <li>
       <NavigationMenuLink asChild>
-        <Link to="/survey/response">
+        <Link to="/profile/response">
           <div className="flex flex-col gap-1 text-sm">
             <div className="leading-none font-medium">My responses</div>
-            <div className="line-clamp-2 text-muted-foreground">My responses</div>
+            <div className="line-clamp-2 text-muted-foreground">Browse the responses you have published.</div>
           </div>
         </Link>
       </NavigationMenuLink>
@@ -155,7 +154,7 @@ export default function Navigation() {
         </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
-       <Button onClick={() =>{rabbykit.open()}}>Connect</Button>
+       <WalletButton />
      </div>
     </nav>
   );
