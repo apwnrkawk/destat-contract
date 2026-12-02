@@ -57,7 +57,15 @@ export default function CreateSurvey() {
   const [options, setOptions] = useState([1]);
   const [image, setImage] = useState("");
   const [formImage, setFormImage] = useState<File>();
-  const { data: hash, writeContract } = useWriteContract();
+  const { data: hash, writeContract, error: writeError } = useWriteContract();
+
+  // show transaction errors (wrong network, rejected, reverted, ...)
+  useEffect(() => {
+    if (writeError) {
+      console.log(writeError);
+      alert(writeError.message.slice(0, 400));
+    }
+  }, [writeError]);
   const { data: receipt, isFetched } = useWaitForTransactionReceipt({
     hash,
   });

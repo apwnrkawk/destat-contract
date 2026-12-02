@@ -21,7 +21,7 @@ import { WagmiProvider } from "wagmi";
 export const config = createConfig(
 
 {
-    chains: [hardhat, kairos],
+    chains: [kairos, hardhat],
     transports: {
       [hardhat.id]: http(),
       [kairos.id]: http(),

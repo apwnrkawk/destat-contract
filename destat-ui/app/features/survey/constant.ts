@@ -1,6 +1,6 @@
-// local: hardhat node default address / deployed: set VITE_SURVEY_FACTORY (Kairos testnet)
-export const SURVEY_FACTORY = (import.meta.env.VITE_SURVEY_FACTORY ??
-  "0x5FbDB2315678afecb367f032d93F642f64180aa3") as `0x${string}`;
+// Kaia Kairos testnet (chain id 1001) deployed address
+// (local hardhat node default: 0x5FbDB2315678afecb367f032d93F642f64180aa3)
+export const SURVEY_FACTORY = "0x792b92d549A7dB36dCC01532b328255f9b7D41eF";
 export const SURVEY_FACTORY_ABI = [
   {
     "inputs": [

@@ -35,5 +35,12 @@ export default defineConfig({
       url: configVariable("SEPOLIA_RPC_URL"),
       accounts: [configVariable("SEPOLIA_PRIVATE_KEY")],
     },
+    // Kaia testnet (Kairos, chain id 1001)
+    kairos: {
+      type: "http",
+      chainType: "l1",
+      url: "https://public-en-kairos.node.kaia.io",
+      accounts: [configVariable("SEPOLIA_PRIVATE_KEY")],
+    },
   },
 });

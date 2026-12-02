@@ -14,7 +14,12 @@ import MessageBubble from "../components/message-bubble";
 import { Input } from "~/components/ui/input";
 import type { Route } from "./+types/survey";
 import { useEffect, useState } from "react";
-import { useAccount, useReadContract, useWriteContract } from "wagmi";
+import {
+  useAccount,
+  useReadContract,
+  useWaitForTransactionReceipt,
+  useWriteContract,
+} from "wagmi";
 import { SURVEY_ABI } from "../constant";
 
 export const clientAction = async ({ request }: Route.ClientActionArgs) => {
@@ -109,7 +114,16 @@ export default function Survey({ params }: Route.ComponentProps) {
     functionName: "description",
     args: [],
   });
-  const { writeContract } = useWriteContract();
+  const { data: hash, writeContract, error: writeError } = useWriteContract();
+  const { isSuccess: isConfirmed } = useWaitForTransactionReceipt({ hash });
+
+  // show transaction errors (wrong network, rejected, reverted, ...)
+  useEffect(() => {
+    if (writeError) {
+      console.log(writeError);
+      alert(writeError.message.slice(0, 400));
+    }
+  }, [writeError]);
   const { address } = useAccount();
 
   const submitAnswer = (e: React.FormEvent<HTMLFormElement>) => {
@@ -135,7 +149,7 @@ export default function Survey({ params }: Route.ComponentProps) {
       ],
     });
   };
-  const { data: answers } = useReadContract({
+  const { data: answers, refetch: refetchAnswers } = useReadContract({
     address: params.surveyId as `0x${string}`,
     abi: SURVEY_ABI,
     functionName: "getAnswers",
@@ -147,6 +161,11 @@ export default function Survey({ params }: Route.ComponentProps) {
     functionName: "targetNumber",
     args: [],
   });
+  // after the answer transaction is confirmed, read the answers again
+  useEffect(() => {
+    if (isConfirmed) refetchAnswers();
+  }, [isConfirmed]);
+
   const [counts, setCounts] = useState<number[][]>([]);
   const [isAnswered, setIsAnswered] = useState(false);
 
